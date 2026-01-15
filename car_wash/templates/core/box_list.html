@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}Боксы{% endblock %}
+{% block content %}
+<h1>Боксы автомойки</h1>
+<a href="{% url 'box_create' %}" class="btn btn-success mb-3">Добавить бокс</a>
+
+{% if boxes %}
+    <div class="row">
+        {% for box in boxes %}
+        <div class="col-md-3 mb-3">
+            <div class="card {% if box.is_busy %}border-danger{% else %}border-success{% endif %}">
+                <div class="card-body text-center">
+                    <h5 class="card-title">{{ box }}</h5>
+                    <p class="card-text">
+                        {% if box.is_active %}
+                            <span class="badge bg-success">Активен</span>
+                        {% else %}
+                            <span class="badge bg-secondary">Неактивен</span>
+                        {% endif %}
+                        
+                        {% if box.is_busy %}
+                            <span class="badge bg-danger">Занят</span>
+                        {% else %}
+                            <span class="badge bg-success">Свободен</span>
+                        {% endif %}
+                    </p>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="alert alert-info">
+        Боксов пока нет. <a href="{% url 'box_create' %}">Добавить первый бокс</a>
+    </div>
+{% endif %}
+
+<div class="mt-4">
+    <h4>Информация:</h4>
+    <ul>
+        <li>Всего боксов: {{ total_boxes }}</li>
+        <li>Свободных: {{ free_boxes }}</li>
+        <li>Занятых: {{ busy_boxes }}</li>
+    </ul>
+</div>
+{% endblock %}

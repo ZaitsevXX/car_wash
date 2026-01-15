@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block title %}Добавить мойщика{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <h1>Добавить мойщика</h1>
+        <form method="post" class="card p-4">
+            {% csrf_token %}
+            
+            <div class="mb-3">
+                <label class="form-label">Имя пользователя*</label>
+                {{ form.username }}
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Имя*</label>
+                    {{ form.first_name }}
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Фамилия*</label>
+                    {{ form.last_name }}
+                </div>
+            </div>
+            
+            <div class="mb-3">
+                <label class="form-label">Email</label>
+                {{ form.email }}
+            </div>
+            
+            <div class="mb-3">
+                <label class="form-label">Должность*</label>
+                {{ form.position }}
+            </div>
+            
+            <div class="mb-3">
+                <label class="form-label">Дата приема</label>
+                <input type="date" name="hire_date" class="form-control" required>
+            </div>
+            
+            <div class="mb-3">
+                <label class="form-label">Пароль*</label>
+                {{ form.password1 }}
+            </div>
+            
+            <div class="mb-3">
+                <label class="form-label">Подтверждение пароля*</label>
+                {{ form.password2 }}
+            </div>
+            
+            <button type="submit" class="btn btn-success">Сохранить</button>
+            <a href="{% url 'washer_list' %}" class="btn btn-secondary">Отмена</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

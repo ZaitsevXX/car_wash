@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block title %}Новый заказ{% endblock %}
+{% block content %}
+<h1>Создание нового заказа</h1>
+
+<form method="post" class="card p-4">
+    {% csrf_token %}
+    
+    <div class="mb-3">
+        {{ form.client.label_tag }}
+        {{ form.client }}
+    </div>
+    
+    <div class="mb-3">
+        {{ form.service.label_tag }}
+        {{ form.service }}
+    </div>
+    
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            {{ form.washer.label_tag }}
+            {{ form.washer }}
+            {% if free_washers %}
+                <small class="text-muted">Свободные мойщики: {{ free_washers|length }}</small>
+            {% endif %}
+        </div>
+        
+        <div class="col-md-6 mb-3">
+            {{ form.box.label_tag }}
+            {{ form.box }}
+            {% if free_boxes %}
+                <small class="text-muted">Свободные боксы: {{ free_boxes|length }}</small>
+            {% endif %}
+        </div>
+    </div>
+    
+    <div class="mb-3">
+        {{ form.appointment_time.label_tag }}
+        {{ form.appointment_time }}
+    </div>
+    
+    <button type="submit" class="btn btn-primary">Создать заказ</button>
+    <a href="{% url 'order_list' %}" class="btn btn-secondary">Отмена</a>
+</form>
+
+<div class="mt-4">
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">Быстрое добавление клиента</div>
+                <div class="card-body">
+                    <form method="post" action="{% url 'client_create' %}">
+                        {% csrf_token %}
+                        <input type="text" name="name" placeholder="ФИО" class="form-control mb-2" required>
+                        <input type="text" name="phone" placeholder="Телефон" class="form-control mb-2" required>
+                        <input type="text" name="car_number" placeholder="Номер авто" class="form-control mb-2">
+                        <button type="submit" class="btn btn-sm btn-outline-success">Добавить клиента</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

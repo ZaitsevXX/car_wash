@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}Мойщики{% endblock %}
+{% block content %}
+<h1>Мойщики</h1>
+<a href="{% url 'washer_create' %}" class="btn btn-success mb-3">Добавить мойщика</a>
+
+{% if page_obj.object_list %}
+    {% for washer in page_obj %}
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5>{{ washer.user.get_full_name|default:washer.user.username }}</h5>
+                <p><strong>Должность:</strong> {{ washer.position }}</p>
+                <p><strong>Статус:</strong> 
+                    {% if washer.is_busy %}
+                        <span class="badge bg-danger">Занят</span>
+                    {% else %}
+                        <span class="badge bg-success">Свободен</span>
+                    {% endif %}
+                </p>
+                <p><strong>Дата приема:</strong> {{ washer.hire_date|date:"d.m.Y" }}</p>
+                <a href="{% url 'washer_detail' washer.id %}" class="btn btn-primary btn-sm">Подробнее</a>
+            </div>
+        </div>
+    {% endfor %}
+    
+    <nav>
+        <ul class="pagination">
+            {% if page_obj.has_previous %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.previous_page_number }}">Назад</a>
+                </li>
+            {% endif %}
+            
+            <li class="page-item active">
+                <span class="page-link">Страница {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}</span>
+            </li>
+            
+            {% if page_obj.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.next_page_number }}">Вперед</a>
+                </li>
+            {% endif %}
+        </ul>
+    </nav>
+{% endif %}
+{% endblock %}
